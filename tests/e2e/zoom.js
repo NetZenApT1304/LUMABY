@@ -20,7 +20,7 @@ const URL = process.argv[2] || 'http://127.0.0.1:8765/index.html';
     return [...out].slice(0, 5);
   }, scope);
   let total = 0;
-  for (const scr of ['home', 'insights', 'schedule', 'growth', 'book']) {
+  for (const scr of ['home', 'insights', 'schedule', 'growth', 'health']) {
     await p.evaluate(n => switchScreen(n, document.querySelector(`.nav-btn[data-screen="${n}"]`)), scr); await p.waitForTimeout(300);
     const r = await offEdge('#screen-' + scr); total += r.length; console.log(`${r.length ? 'FAIL' : 'PASS'} ${scr}${r.length ? ': ' + r.join('; ') : ''}`);
   }

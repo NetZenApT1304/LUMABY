@@ -65,6 +65,14 @@ Netlify's free plan ran out of deploy credits on 2026-11-16; they reset on
   (STORES.md). Manage Subscription and the delete-account message open the
   right store.
 
+- Health tab replaces the Book tab: appointments, temperature, medicine
+  (last dose of each), vaccines (doses per vaccine; no built-in schedule,
+  since schedules differ by country), doctor visits, reactions & allergies,
+  teeth, pediatrician report. Free (safety info); report and medicine
+  reminders stay Premium. Milestones moved to Insights (free), with the
+  printable baby book (Premium) under them. js/health.js; test
+  tests/e2e/health.js. Store screenshots updated.
+
 ## Ship checklist (on or after 2026-12-15)
 1. Check credits: Netlify → team → Usage & billing.
 2. `tests/run-all.sh` against a local copy: everything passes.

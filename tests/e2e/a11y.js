@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { const H = 36e5, n = Date.now(); [['feed','🍼','Bottle','Bottle · Formula · 4 oz'],['sleep','😴','Sleep','1h 20m'],['diaper','🌿','Diaper change','wet'],['temp','🌡️','Temperature','99.1 °F']].forEach(([t,i,ti,d],k) => allLogs.unshift({ id: 'a'+k, type: t, icon: i, title: ti, detail: d, time: new Date(n - (k+1)*H).toISOString(), babyId: currentBabyId(), tempF: 99.1, tempC: 37.3 })); refreshBabyView(); saveLogs(); renderHome(); });
   for (const mode of ['off', 'on']) {
     await p.evaluate(m => { nightMode = m; applyNightMode(); }, mode);
-    for (const scr of ['home', 'insights', 'schedule', 'growth', 'book']) {
+    for (const scr of ['home', 'insights', 'schedule', 'growth', 'health']) {
       await p.evaluate(n => { document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); switchScreen(n, document.querySelector(`.nav-btn[data-screen="${n}"]`)); }, scr); await sleep(500);
       await audit(`${scr} (${mode === 'on' ? 'night' : 'day'})`);
     }

@@ -139,6 +139,10 @@ KEEP THE MEMORIES
 • Milestones and firsts, month by month
 • A baby book you can download and print
 
+HEALTH IN ONE PLACE
+• Upcoming doctor appointments, temperature, medicine doses, vaccines, visits, reactions and teeth
+• See when the last dose of each medicine was given
+
 MADE FOR TIRED EYES
 • Night mode with a warm, low-blue-light screen
 • Works offline; syncs when you're back online

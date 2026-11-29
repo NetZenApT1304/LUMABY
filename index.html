@@ -439,16 +439,16 @@
   </div>
 
 
-  <!-- ── BABY BOOK ── -->
-  <div class="screen" id="screen-book">
+  <!-- ── HEALTH ── -->
+  <div class="screen" id="screen-health">
     <div class="header">
       <div>
-        <h1 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--deep-brown)">Baby Book</h1>
-        <p style="font-size:13px;color:var(--text-light);margin-top:4px" id="book-sub">Your story, beautifully told</p>
+        <h1 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--deep-brown)">Health</h1>
+        <p style="font-size:13px;color:var(--text-light);margin-top:4px">Appointments, medicine, vaccines and more</p>
       </div>
       <div class="baby-avatar" id="avatar5" onclick="showProfileModal()">🌙</div>
     </div>
-    <div class="book-content" id="bookContent"></div>
+    <div class="health-content" id="healthContent"></div>
   </div>
   <!-- Bottom nav -->
   <nav class="bottom-nav">
@@ -464,8 +464,8 @@
     <button class="nav-btn" data-screen="growth" onclick="switchScreen('growth',this)">
       <span class="nav-icon">📏</span><span class="nav-lbl">Growth</span>
     </button>
-    <button class="nav-btn" data-screen="book" onclick="switchScreen('book',this)">
-      <span class="nav-icon">📖</span><span class="nav-lbl">Book</span>
+    <button class="nav-btn" data-screen="health" onclick="switchScreen('health',this)">
+      <span class="nav-icon">🩺</span><span class="nav-lbl">Health</span>
     </button>
   </nav>
 <!-- PDF PROGRESS MODAL -->
@@ -598,6 +598,7 @@
 <script defer src="js/patches.js"></script>
 <script defer src="js/billing.js"></script>
 <script defer src="js/book.js"></script>
+<script defer src="js/health.js"></script>
 <script defer src="js/pwa.js"></script>
 <script defer src="js/a11y.js"></script>
 </body>

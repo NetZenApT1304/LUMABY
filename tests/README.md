@@ -28,6 +28,7 @@ logic tests run first and need no token.
 | `e2e/tempreport.js` | temperature in Insights, the pediatrician report and its PDF |
 | `e2e/moretrack.js` | doctor & vaccines, solids, teething, and the report/PDF |
 | `e2e/quick.js` | one-tap logging, undo, home-screen shortcuts |
+| `e2e/health.js` | Health tab (replaced Book): sections, logging from it, free access, Premium report; milestones + baby book in Insights |
 | `e2e/appointments.js` | upcoming doctor appointments: form, pink days on the day strip, home card, Reminders switch |
 | `e2e/deleteaccount.js` | Delete my account: partner and owner cases, subscription block, everything removed from Supabase, device wiped |
 | `unit/play.test.js` | Google Play billing server (play-verify, play-refresh) against real Supabase, Google simulated |

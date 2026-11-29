@@ -300,7 +300,7 @@ function applyPremiumGates() {
       if (name === 'insights') renderInsights();
       if (name === 'growth') renderGrowth();
       if (name === 'schedule') renderSchedule();
-      if (name === 'book') renderBook();
+      if (name === 'health') renderHealth();
     }
     // Update UI
     if (typeof renderBabySwitcher === 'function') renderBabySwitcher();
@@ -309,7 +309,7 @@ function applyPremiumGates() {
     // Add lock overlays for non-premium users
     setTimeout(() => {
       // Temperature stays free: fever tracking is a safety feature.
-      document.querySelectorAll('.insight-card:nth-child(n+3):not(#temp-insights)').forEach(card => {
+      document.querySelectorAll('.insight-card:nth-child(n+3):not(#temp-insights):not(#milestones-insights)').forEach(card => {
         if (card.querySelector('.premium-gate')) return;
         card.style.position = 'relative';
         card.style.overflow = 'hidden';

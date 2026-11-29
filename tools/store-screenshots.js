@@ -32,6 +32,14 @@ function seed() {
   add({ type: 'milestone', icon: '🔄', title: 'Rolled over', detail: 'Tummy to back!', time: at(20, 16), milestoneEmoji: '🔄' });
   add({ type: 'milestone', icon: '🪑', title: 'Sat up without help', detail: '', time: at(2, 11), milestoneEmoji: '🪑' });
   add({ type: 'solids', icon: '🥕', title: 'Solids · new food', detail: 'Avocado · Some · 😋 Liked it', time: at(1, 12, 15), food: 'Avocado', amount: 'some', reaction: 'liked', firstTry: true });
+  add({ type: 'temp', icon: '🌡️', title: 'Temperature', detail: '99.1 °F', time: at(0, 7, 20), tempF: 99.1, tempC: 37.3, unit: 'F', fever: false });
+  add({ type: 'temp', icon: '🌡️', title: 'Temperature', detail: '100.6 °F · Fever', time: at(1, 21, 5), tempF: 100.6, tempC: 38.1, unit: 'F', fever: true });
+  add({ type: 'meds', icon: '💊', title: 'Infant acetaminophen', detail: '2.5 ml', time: at(1, 21, 15) });
+  add({ type: 'meds', icon: '💊', title: 'Vitamin D drops', detail: '1 drop', time: at(0, 8, 0) });
+  add({ type: 'health', icon: '💉', title: 'Vaccines', detail: 'DTaP, Hib, Pneumococcal, Polio (IPV)', time: at(26, 10, 0), healthKind: 'vaccine', vaccines: ['DTaP', 'Hib', 'Pneumococcal', 'Polio (IPV)'], reactions: ['fussy'], notes: '' });
+  add({ type: 'health', icon: '💉', title: 'Vaccines', detail: 'DTaP, Hib, Pneumococcal, Polio (IPV), Rotavirus', time: at(86, 10, 0), healthKind: 'vaccine', vaccines: ['DTaP', 'Hib', 'Pneumococcal', 'Polio (IPV)', 'Rotavirus'], reactions: [], notes: '' });
+  add({ type: 'health', icon: '🩺', title: 'Checkup', detail: 'Dr. Lee · Growing well', time: at(26, 9, 40), healthKind: 'visit', visitReason: 'checkup', provider: 'Dr. Lee', notes: 'Growing well, start solids' });
+  add({ type: 'tooth', icon: '🦷', title: 'New tooth! (1 of 20)', detail: 'New tooth: Lower right central incisor', time: at(5, 15, 0), tooth: 'P', symptoms: [], notes: '' });
   const ap = at(-3, 9, 30);
   add({ type: 'appointment', icon: '📅', title: 'Checkup', time: ap, apptKind: 'checkup', provider: 'Dr. Lee', notes: '6-month visit', remind: ['1d', '1h'], detail: 'Dr. Lee · 6-month visit' });
   allLogs = out.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
@@ -45,7 +53,7 @@ const SHOTS = [
   ['feeding', async p => { await p.evaluate(() => openLogModal('feed')); await sleep(500); }],
   ['insights', async p => { await p.evaluate(() => switchScreen('insights', document.querySelector('[data-screen=insights]'))); await sleep(800); }],
   ['growth', async p => { await p.evaluate(() => switchScreen('growth', document.querySelector('[data-screen=growth]'))); await sleep(1000); }],
-  ['book', async p => { await p.evaluate(() => switchScreen('book', document.querySelector('[data-screen=book]'))); await sleep(800); }],
+  ['health', async p => { await p.evaluate(() => switchScreen('health', document.querySelector('[data-screen=health]'))); await sleep(800); }],
   ['appointment', async p => { await p.evaluate(() => { healthTab = 'appt'; openLogModal('health'); }); await sleep(500); }],
   ['night', async p => { await p.evaluate(() => { document.documentElement.classList.add('night'); }); await sleep(600); }],
 ];

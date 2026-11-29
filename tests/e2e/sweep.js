@@ -57,7 +57,7 @@ async function sweepState(b, state, prepare) {
   await prepare(p, where);
   for (const mode of ['off', 'on']) {
     await p.evaluate(m => { nightMode = m; applyNightMode(); document.querySelector('.toast')?.remove(); }, mode);
-    for (const scr of ['home', 'insights', 'schedule', 'growth', 'book']) {
+    for (const scr of ['home', 'insights', 'schedule', 'growth', 'health']) {
       where.v = `screen ${scr} (${mode === 'on' ? 'night' : 'day'})`;
       await p.evaluate(n => { closeModal('modal-log'); switchScreen(n, document.querySelector(`.nav-btn[data-screen="${n}"]`)); window.scrollTo(0, 0); }, scr);
       await sleep(700);
