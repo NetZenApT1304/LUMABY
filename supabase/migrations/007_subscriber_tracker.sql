@@ -1,5 +1,6 @@
 -- ═══════════════════════════════════════════════════
---  LUMABY — Subscriber tracker (admin.html)
+--  LUMABY — Subscriber tracking (for the private "Lumaby subscribers" dashboard,
+--  a Claude artifact; see tools/export-subscribers.py)
 --  Run after 006_play_billing.sql. Safe to re-run.
 --
 --  • app_admins: who may see the tracker. Add the owner's account by hand

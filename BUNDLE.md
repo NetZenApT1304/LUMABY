@@ -73,14 +73,13 @@ Netlify's free plan ran out of deploy credits on 2026-11-16; they reset on
   printable baby book (Premium) under them. js/health.js; test
   tests/e2e/health.js. Store screenshots updated.
 
-- Subscriber tracker: a separate private page, lumabyy.netlify.app/admin.html
-  (not linked from the app, not indexed). Active subscribers, paying vs
-  trial, cancelling, payment problems, estimated monthly revenue, plan and
-  store split, accounts, weekly started/ended chart, subscriber list,
-  recent activity. Data only from admin_subscription_overview(), which
-  refuses anyone not in app_admins (owner's account added by hand).
-  Migration 007 (applied): app_admins, subscription_events + trigger.
-  Test: tests/e2e/admin.js.
+- Subscriber tracking (database side only; the tracker itself is a private
+  Claude dashboard, separate from the app: "Lumaby subscribers",
+  https://claude.ai/artifact/AwpeAYT2xecYUW7oQc2QdT, refreshed daily by a
+  scheduled task running tools/export-subscribers.py). Migration 007
+  (applied): app_admins (owner's account, added by hand, left out of the
+  numbers) and subscription_events + trigger (history of every subscription
+  change). Nothing on the Lumaby site.
 
 ## Ship checklist (on or after 2026-12-15)
 1. Check credits: Netlify → team → Usage & billing.
