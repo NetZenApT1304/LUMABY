@@ -4,106 +4,17 @@
 //  BABY BOOK MODULE
 // =====================================================
 
-const CHAPTER_COLORS = [
-  '#c4795a','#8ca9b5','#7a9e7e','#b8a5c8',
-  '#d4a853','#d4a5a0','#6b8fa3','#9e7a7a',
-  '#7a9e8c','#a07ab8','#b88c5a','#7a8c9e'
-];
-
 const MONTH_NAMES = ['January','February','March','April','May','June',
   'July','August','September','October','November','December'];
 
-// == Render Book Screen ==============================
-function renderBook() {
-  const el = document.getElementById('bookContent');
-  const av = document.getElementById('avatar5');
-  if (av) av.textContent = profile?.emoji || '🌙';
-
-  const sub = document.getElementById('book-sub');
-  if (sub) sub.textContent = profile?.baby ? profile.baby + "'s story, beautifully told" : 'Your story, beautifully told';
-
-  if (!profile) {
-    el.innerHTML = '<div style="text-align:center;padding:48px 24px;color:var(--text-light)"><div style="font-size:48px;margin-bottom:16px">📖</div><div style="font-size:16px">Complete setup to see your baby book</div></div>';
-    return;
-  }
-
-  const dob = profile.dob ? new Date(profile.dob) : null;
-  const ageMonths = dob ? Math.floor((Date.now() - dob) / (30.44 * 86400000)) : 0;
-  const totalLogs = logs.length;
-  const totalMilestones = logs.filter(l => l.type === 'milestone').length;
-  const lastGrowth = growthLogs[growthLogs.length - 1];
-
-  // Build months array
-  const months = buildMonthChapters(dob, ageMonths);
-  const previewColors = months.slice(0, 6);
-
-  el.innerHTML = `
-    <!-- Hero -->
-    <div class="book-hero">
-      <span class="book-hero-emoji">${profile.emoji || '🌙'}</span>
-      <div class="book-hero-name">${profile.baby || 'Baby'}'s Baby Book</div>
-      <div class="book-hero-sub">${dob ? 'Born ' + formatDate(dob.toISOString().split('T')[0]) : ''}</div>
-      <div class="book-hero-stats">
-        <div class="bhs-item"><div class="bhs-val">${ageMonths}</div><div class="bhs-lbl">Months old</div></div>
-        <div class="bhs-item"><div class="bhs-val">${totalLogs}</div><div class="bhs-lbl">Moments logged</div></div>
-        <div class="bhs-item"><div class="bhs-val">${totalMilestones}</div><div class="bhs-lbl">Milestones</div></div>
-        ${lastGrowth ? `<div class="bhs-item"><div class="bhs-val">${lastGrowth.weight}lbs</div><div class="bhs-lbl">Latest weight</div></div>` : ''}
-      </div>
-    </div>
-
-    <!-- Page preview strip -->
-    <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--deep-brown);margin-bottom:12px">Preview chapters</div>
-    <div class="book-preview-strip">
-      <div class="preview-page" style="background:linear-gradient(135deg,#c4795a,#d4a5a0)" onclick="scrollToChapter(0)">
-        <span>🌸</span><p>Cover</p>
-      </div>
-      ${previewColors.map((m,i) => `
-        <div class="preview-page" style="background:${CHAPTER_COLORS[i % CHAPTER_COLORS.length]}22;border:2px solid ${CHAPTER_COLORS[i % CHAPTER_COLORS.length]}44" onclick="scrollToChapter(${i})">
-          <span style="font-size:18px">Month ${i+1}</span>
-          <p style="color:${CHAPTER_COLORS[i % CHAPTER_COLORS.length]}">${m.milestones.length} milestones</p>
-        </div>`).join('')}
-      <div class="preview-page" style="background:linear-gradient(135deg,rgba(212,168,83,0.15),rgba(196,121,90,0.15));border:2px solid rgba(212,168,83,0.3)" onclick="scrollToChapter(99)">
-        <span>📊</span><p>Stats</p>
-      </div>
-    </div>
-
-    <!-- Generate buttons -->
-    <div class="generate-section">
-      <div class="gen-title">Download your book</div>
-      <div class="gen-cards">
-        <div class="gen-card digital" onclick="handleDigitalDownload()">
-          <div class="gen-icon">📄</div>
-          <div class="gen-info">
-            <div class="gen-name">Download PDF</div>
-            <div class="gen-desc">Save as PDF and print at home or at any print shop.</div>
-          </div>
-          <div class="gen-price-tag ${isPremium ? 'free' : 'premium-only'}">${isPremium ? 'Free' : '✨ Premium'}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Month chapters -->
-    <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--deep-brown);margin-bottom:14px">Your story by month</div>
-    <div id="book-chapters">
-      ${months.map((m, i) => renderChapter(m, i, ageMonths)).join('')}
-    </div>
-
-    <!-- Stats chapter -->
-    <div class="book-chapter" id="chapter-99">
-      <div class="chapter-header">
-        <div class="chapter-number" style="background:linear-gradient(135deg,var(--soft-gold),#e8b84b)">
-          <span style="font-size:18px">📊</span>
-        </div>
-        <div>
-          <div class="chapter-title">The full picture</div>
-          <div class="chapter-subtitle">Everything at a glance</div>
-        </div>
-      </div>
-      ${renderStatsChapter()}
-    </div>
-  `;
+// The month-by-month Book tab was replaced by the Health tab (js/health.js).
+// The printable baby book stays: Insights > Milestones > "Download baby book".
+function handleDigitalDownload() {
+  if (!isPremium) { openModal('modal-upgrade'); return; }
+  generatePDF(false);
 }
 
+// Month-by-month data for the printable book.
 function buildMonthChapters(dob, ageMonths) {
   const months = [];
   const maxMonths = Math.min(ageMonths + 1, 12);
@@ -142,109 +53,6 @@ function buildMonthChapters(dob, ageMonths) {
   }
   return months;
 }
-
-function renderChapter(m, i, ageMonths) {
-  const color = CHAPTER_COLORS[i % CHAPTER_COLORS.length];
-  const isLocked = !isPremium && i >= 1; // Free: only month 1 unlocked
-
-  const statsHtml = `
-    <div class="chapter-stats">
-      ${m.totalSleepH ? `<div class="cs-pill"><span>😴</span>${m.totalSleepH}h sleep</div>` : ''}
-      ${m.feeds ? `<div class="cs-pill"><span>🍼</span>${m.feeds} feeds</div>` : ''}
-      ${m.diapers ? `<div class="cs-pill"><span>🌿</span>${m.diapers} diapers</div>` : ''}
-      ${m.latestGrowth?.weight ? `<div class="cs-pill"><span>⚖️</span>${m.latestGrowth.weight}lbs</div>` : ''}
-      ${m.latestGrowth?.heightIn ? `<div class="cs-pill"><span>📏</span>${m.latestGrowth.heightIn}"</div>` : ''}
-    </div>`;
-
-  const milestonesHtml = m.milestones.length > 0 ? `
-    <div style="font-size:12px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px">Milestones</div>
-    <div class="chapter-milestones">
-      ${m.milestones.map(ms => `
-        <div class="milestone-card">
-          <span class="mc-emoji">${ms.icon}</span>
-          <div class="mc-info">
-            <div class="mc-title">${ms.title}</div>
-            <div class="mc-date">${formatDate(ms.time.split('T')[0])}</div>
-            ${ms.detail ? `<div class="mc-note">"${ms.detail}"</div>` : ''}
-          </div>
-        </div>`).join('')}
-    </div>` : `
-    <div style="text-align:center;padding:12px;color:var(--text-light);font-size:13px">
-      ${m.totalLogs > 0 ? `${m.totalLogs} events logged · No milestones recorded` : 'No events logged this month yet'}
-    </div>`;
-
-  const inner = `
-    <div class="chapter-header">
-      <div class="chapter-number" style="background:${color}">
-        <div style="font-size:8px">MONTH</div>
-        <div style="font-size:20px;font-weight:800">${m.monthNum}</div>
-      </div>
-      <div>
-        <div class="chapter-title">${profile?.baby || 'Baby'} at ${m.monthNum} month${m.monthNum > 1 ? 's' : ''}</div>
-        <div class="chapter-subtitle">${m.label}</div>
-      </div>
-    </div>
-    ${statsHtml}
-    ${milestonesHtml}`;
-
-  if (isLocked) {
-    return `
-      <div class="book-chapter chapter-locked" id="chapter-${i}" style="min-height:200px">
-        <div style="filter:blur(3px);pointer-events:none;user-select:none">${inner}</div>
-        <div class="chapter-locked-overlay">
-          <div class="clo-lock">🔒</div>
-          <div class="clo-title">Month ${m.monthNum} is locked</div>
-          <div class="clo-sub">Upgrade to Premium to unlock all months and generate your complete baby book.</div>
-          <button class="clo-price" onclick="openModal('modal-upgrade')">Unlock for $4.99/mo</button>
-          <div class="clo-note">Or get the full PDF for a one-time purchase</div>
-        </div>
-      </div>`;
-  }
-
-  return `<div class="book-chapter" id="chapter-${i}">${inner}</div>`;
-}
-
-function renderStatsChapter() {
-  const totalFeeds = logs.filter(l => l.type === 'feed').length;
-  const totalDiapers = logs.filter(l => l.type === 'diaper').length;
-  const totalSleepMin = logs.filter(l => l.type === 'sleep').reduce((s,l) => s+(l.durationMin||0),0);
-  const totalSleepH = Math.round(totalSleepMin / 60);
-  const totalMilestones = logs.filter(l => l.type === 'milestone').length;
-  const totalDays = profile?.dob ? Math.floor((Date.now() - new Date(profile.dob)) / 86400000) : 0;
-
-  return `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      ${[
-        ['🍼', totalFeeds, 'Total feeds'],
-        ['🌿', totalDiapers, 'Total diapers'],
-        ['😴', totalSleepH + 'h', 'Total sleep'],
-        ['⭐', totalMilestones, 'Milestones'],
-        ['📅', totalDays, 'Days logged'],
-        ['💕', logs.length, 'Total entries'],
-      ].map(([icon, val, lbl]) => `
-        <div style="background:rgba(255,255,255,0.6);border-radius:16px;padding:16px;text-align:center">
-          <div style="font-size:24px;margin-bottom:6px">${icon}</div>
-          <div style="font-size:22px;font-weight:700;color:var(--deep-brown)">${val}</div>
-          <div style="font-size:11px;color:var(--text-light);margin-top:2px">${lbl}</div>
-        </div>`).join('')}
-    </div>`;
-}
-
-function scrollToChapter(i) {
-  const el = document.getElementById('chapter-' + i);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// == Digital PDF Download ============================
-function handleDigitalDownload() {
-  if (!isPremium) {
-    openModal('modal-upgrade');
-    return;
-  }
-  generatePDF(false);
-}
-
-// == Print Order =====================================
 
 // == PDF Generation ==================================
 async function generatePDF(forPrint = false) {
@@ -340,7 +148,7 @@ async function generatePDF(forPrint = false) {
 
     doc.setFontSize(10);
     doc.setFont('helvetica','normal');
-    doc.text('Made with Lumaby Baby Tracker', W/2, H - 8, { align: 'center' });
+    doc.text('Made with Lumaby · Baby Care Companion', W/2, H - 8, { align: 'center' });
 
     await step(2, 'Building month chapters...');
 
@@ -446,7 +254,7 @@ async function generatePDF(forPrint = false) {
       // Page footer
       doc.setFontSize(9);
       doc.setTextColor(196,121,90);
-      doc.text('Page ' + (mi + 2) + ' · Lumaby Baby Tracker', W - 15, H - 8, { align: 'right' });
+      doc.text('Page ' + (mi + 2) + ' · Lumaby', W - 15, H - 8, { align: 'right' });
     }
 
     await step(3, 'Designing final pages...');
@@ -522,11 +330,11 @@ async function generatePDF(forPrint = false) {
     doc.addPage();
     doc.setFillColor(253,246,238);
     doc.rect(0,0,W,H,'F');
-    doc.setFontSize(48); doc.text('🌸', W/2, H/2 - 20, { align:'center' });
+    await addBrandMark(doc, 'brand/logo-mark.png', W/2 - 18, H/2 - 52, 36);
     doc.setFontSize(20); doc.setFont('helvetica','bold'); doc.setTextColor(196,121,90);
     doc.text('Made with love', W/2, H/2 + 10, { align:'center' });
     doc.setFontSize(12); doc.setFont('helvetica','normal'); doc.setTextColor(138,112,96);
-    doc.text('Tracked with Lumaby Baby Tracker', W/2, H/2 + 24, { align:'center' });
+    doc.text('Made with Lumaby · Baby Care Companion', W/2, H/2 + 24, { align:'center' });
     doc.text('lumabyy.netlify.app', W/2, H/2 + 36, { align:'center' });
 
     await step(4, 'Generating your PDF...');
@@ -543,18 +351,6 @@ async function generatePDF(forPrint = false) {
     showToast('Could not generate PDF — please try again');
   }
 }
-
-// == Patch switchScreen to render book ==============
-const _origSwitchScreen = switchScreen;
-switchScreen = function(name, btn) {
-  // Baby book tab is premium only
-  if (name === 'book' && !isPremium) {
-    openModal('modal-upgrade');
-    return;
-  }
-  _origSwitchScreen(name, btn);
-  if (name === 'book') renderBook();
-};
 
 // Check for print return
 window.addEventListener('DOMContentLoaded', () => {

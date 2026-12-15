@@ -8,6 +8,10 @@
 [functions."send-reminders"]
   schedule = "*/5 * * * *"
 
+# Google Play subscriptions: re-check renewals/cancellations daily
+[functions."play-refresh"]
+  schedule = "17 9 * * *"
+
 # Redirect all routes to index.html (SPA)
 [[redirects]]
   from = "/*"
@@ -25,6 +29,13 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     X-Permitted-Cross-Domain-Policies = "none"
+
+# Android app link verification (Google Play app); must be served as JSON
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Access-Control-Allow-Origin = "*"
 
 [[headers]]
   for = "/sw.js"

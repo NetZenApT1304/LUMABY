@@ -84,6 +84,28 @@ function renderInsights() {
         <div><div style="font-size:28px;font-weight:700;color:var(--deep-brown)">${diaperData[6]}</div><div style="font-size:12px;color:var(--text-light)">Diapers</div></div>
         <div><div style="font-size:28px;font-weight:700;color:var(--deep-brown)">${logs.filter(l=>l.type==='milestone').length}</div><div style="font-size:12px;color:var(--text-light)">Milestones</div></div>
       </div>
+    </div>
+    ${milestonesCardHtml()}`;
+}
+
+// Milestones (moved here from the old Book tab). Free to see; the printable
+// baby book is Premium.
+function milestonesCardHtml() {
+  const ms = logs.filter(l => l.type === 'milestone').sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+  const dob = profile?.dob ? new Date(profile.dob) : null;
+  const ageAt = iso => {
+    if (!dob) return '';
+    const mo = Math.floor((Date.parse(iso) - dob) / (30.44 * 86400000));
+    return mo < 1 ? 'newborn' : mo === 1 ? '1 month' : `${mo} months`;
+  };
+  return `<div class="insight-card" id="milestones-insights">
+      <div class="ic-head"><div class="ic-title">⭐ Milestones</div><button class="hc-add" onclick="openLogModal('milestone')">+ Add</button></div>
+      ${ms.length ? `<ul class="hc-list">${ms.slice(0, 12).map(m => `
+        <li class="hc-row"><div class="hc-row-main"><div class="hc-row-title">${escHtml(m.milestoneEmoji || m.icon || '⭐')} ${escHtml(m.title)}</div>
+          ${m.detail ? `<div class="hc-row-sub">${escHtml(m.detail)}</div>` : ''}</div>
+          <span class="hc-when">${formatDate(m.time.split('T')[0])}${ageAt(m.time) ? '<br>' + ageAt(m.time) : ''}</span></li>`).join('')}</ul>`
+        : '<p class="hc-empty">First smile, first laugh, rolling over… add them as they happen.</p>'}
+      <button class="hc-link" onclick="handleDigitalDownload()">📖 Download baby book (PDF)${isPremium ? '' : ' · Premium'}</button>
     </div>`;
 }
 
