@@ -76,7 +76,8 @@ Netlify's free plan ran out of deploy credits on 2026-11-16; they reset on
 - Subscriber tracking (database side only; the tracker itself is a private
   Claude dashboard, separate from the app: "Lumaby subscribers",
   https://claude.ai/artifact/AwpeAYT2xecYUW7oQc2QdT, refreshed daily by a
-  scheduled task running tools/export-subscribers.py). Migration 007
+  scheduled task running tools/export-subscribers.py; stats only, no emails).
+  Migration 007
   (applied): app_admins (owner's account, added by hand, left out of the
   numbers) and subscription_events + trigger (history of every subscription
   change). Nothing on the Lumaby site.
